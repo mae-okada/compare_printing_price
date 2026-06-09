@@ -34,6 +34,16 @@ python -m compare_printing_price calc
 
 ```bash
 python -m compare_printing_price export --format xlsx
+
+One-click export (Windows):
+
+1. Generate sample XLSX (optional):
+
+```bash
+python -m compare_printing_price.examples.generate_examples
+```
+
+2. Double-click `export_one_click.bat` in the project root to run init, import the generated `sample_data.xlsx`, calculate and export `results.xlsx`.
 ```
 
 Notes

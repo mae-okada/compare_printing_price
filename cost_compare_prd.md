@@ -16,15 +16,15 @@ output_formats: CSV, XLSX
 cases:
 - case_id INTEGER PRIMARY KEY AUTOINCREMENT
 - name TEXT
-- method TEXT (external | inhouse)
+ - method TEXT (external | internal)
 - quantity INTEGER > 0
 
 costs:
-- id INTEGER PRIMARY KEY AUTOINCREMENT
-- case_id INTEGER FK
-- item TEXT
-- category TEXT (external_only | inhouse_only | common)
-- amount INTEGER (0〜1000000000)
+ - id INTEGER PRIMARY KEY AUTOINCREMENT
+ - case_id INTEGER FK
+ - item TEXT
+ - category TEXT (external | internal | shared)
+ - amount INTEGER (0〜1000000000)
 
 ## Core SQL
 SELECT c.case_id, c.name, c.method, c.quantity,
