@@ -14,14 +14,14 @@ output_formats: CSV, XLSX
 
 ## Tables
 cases:
-- case_id INTEGER PRIMARY KEY AUTOINCREMENT
-- name TEXT
+ - case_id TEXT PRIMARY KEY (human-friendly code, e.g. E001 for external, I001 for internal)
+ - name TEXT
  - method TEXT (external | internal)
-- quantity INTEGER > 0
+ - quantity INTEGER > 0
 
 costs:
  - id INTEGER PRIMARY KEY AUTOINCREMENT
- - case_id INTEGER FK
+ - case_id TEXT FK
  - item TEXT
  - category TEXT (external | internal | shared)
  - amount INTEGER (0〜1000000000)

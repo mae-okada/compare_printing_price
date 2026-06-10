@@ -1,9 +1,9 @@
 id,case_id,item,category,amount
-1,1,Printing,external,120000
-2,1,Shipping,external,8000
-3,1,Design,external,15000
-4,2,Paper,internal,40000
-5,2,Printing Labor,internal,30000
-6,2,Binding,internal,5000
-7,3,Printing,external,80000
-8,3,Proofing,shared,5000
+1,E001,Printing,external,120000
+2,E001,Shipping,external,8000
+3,E001,Design,external,15000
+4,I001,Paper,internal,40000
+5,I001,Printing Labor,internal,30000
+6,I001,Binding,internal,5000
+7,E002,Printing,external,80000
+8,E002,Proofing,shared,5000

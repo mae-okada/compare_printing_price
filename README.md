@@ -76,9 +76,12 @@ perform init, import the generated sample, calculate and export results.
 ## Notes
 
 - Input Excel files with multiple sheets are supported. Sheets with
+
+ - Input Excel files with multiple sheets are supported. Sheets with
 	columns like `name, method, quantity` are treated as `cases`. Sheets
 	with `case_id, item, amount` or `item, category, amount` are treated
-	as `costs`.
+	 as `costs`. Note: `case_id` is a text code (e.g. `E001` for external,
+		`I001` for internal), not an incrementing integer.
 - Use `--db` to point commands at a different SQLite database file.
 
 ## Contributing

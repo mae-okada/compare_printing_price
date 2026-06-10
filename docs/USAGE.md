@@ -50,6 +50,9 @@ Notes
 - Input Excel files with multiple sheets are supported. If a sheet has columns `name`, `method`, `quantity` it will import into `cases`. Sheets with `item`, `amount`, `case_id` will import into `costs`.
 - The database file defaults to `data.db`. Use `--db` to specify a different path for all commands.
 
+- `case_id` is a text code and must be present in `costs` rows to associate costs with cases.
+	Use the prefix `E` for external cases and `I` for internal cases (for example `E001`, `I001`).
+
 Example workflow
 
 1. `python -m compare_printing_price init`

@@ -8,7 +8,7 @@ DB_DEFAULT = Path("data.db")
 
 CREATE_CASES = """
 CREATE TABLE IF NOT EXISTS cases (
-  case_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_id TEXT PRIMARY KEY,
   name TEXT,
   method TEXT,
   quantity INTEGER
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS cases (
 CREATE_COSTS = """
 CREATE TABLE IF NOT EXISTS costs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
-  case_id INTEGER,
+    case_id TEXT,
   item TEXT,
   category TEXT,
   amount INTEGER
@@ -42,6 +42,21 @@ def init_db(db_path: Path):
     conn.commit()
     conn.close()
     print(f"Initialized database at {db_path}")
+
+
+def reset_db(db_path: Path, reinit: bool = False):
+    if db_path.exists():
+        try:
+            db_path.unlink()
+            print(f"Removed database file {db_path}")
+        except Exception as e:
+            print(f"Failed to remove {db_path}: {e}")
+            return
+    else:
+        print(f"Database file not found: {db_path}")
+
+    if reinit:
+        init_db(db_path)
 
 
 def import_file(db_path: Path, file_path: Path, table: str = None):
@@ -135,6 +150,10 @@ def main(argv=None):
     sub_export.add_argument('--format', choices=['csv', 'xlsx'], required=True)
     sub_export.add_argument('--db', default=str(DB_DEFAULT))
 
+    sub_reset = sub.add_parser('reset')
+    sub_reset.add_argument('--db', default=str(DB_DEFAULT))
+    sub_reset.add_argument('--reinit', action='store_true', help='Recreate the DB after removing it')
+
     args = parser.parse_args(argv)
 
     if args.cmd == 'init':
@@ -147,6 +166,8 @@ def main(argv=None):
         df = calc(Path(args.db))
         if df is not None:
             export_results(df, args.format)
+    elif args.cmd == 'reset':
+        reset_db(Path(args.db), args.reinit)
     else:
         parser.print_help()
 
